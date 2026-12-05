@@ -37,12 +37,13 @@ CARD_LINE = (190, 182, 164)
 STRIP_BG = (158, 27, 27)
 UTC_BG = (23, 58, 94)
 
-F = "/usr/share/fonts/truetype/dejavu/"
-SERIF_B = F + "DejaVuSerif-Bold.ttf"
-SERIF = F + "DejaVuSerif.ttf"
-SANS_B = F + "DejaVuSans-Bold.ttf"
-SANS = F + "DejaVuSans.ttf"
-ITALIC = "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf"
+_BASE = os.path.dirname(os.path.abspath(__file__))
+SERIF_B = os.path.join(_BASE, "fonts", "DejaVuSerif-Bold.ttf")
+SANS_B = os.path.join(_BASE, "fonts", "DejaVuSans-Bold.ttf")
+SANS = os.path.join(_BASE, "fonts", "DejaVuSans.ttf")
+# DejaVuSerif-Italic.ttf tidak ada di sistem, jadi subtitle memakai
+# DejaVuSans.ttf (bukan italic serif seperti sebelumnya).
+ITALIC = os.path.join(_BASE, "fonts", "DejaVuSans.ttf")
 
 
 def font(path, size):
